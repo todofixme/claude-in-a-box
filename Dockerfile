@@ -1,4 +1,4 @@
-FROM node:24-trixie@sha256:1278a37eb510ec1606fba0e80f554bcc941ae0b44f35ae373c4822ae7717c64d
+FROM node:24-trixie@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5
 
 # The one place the Claude Code version is pinned.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
@@ -125,7 +125,7 @@ RUN npm install -g "ccstatusline@${CCSTATUSLINE_VERSION}" \
 # with `playwright-cli install --skills`, which writes into the current
 # directory and downloads a second Chromium into the Playwright cache.
 # renovate: datasource=npm depName=@playwright/cli
-ARG PLAYWRIGHT_CLI_VERSION=0.1.22
+ARG PLAYWRIGHT_CLI_VERSION=0.1.27
 RUN npm install -g "@playwright/cli@${PLAYWRIGHT_CLI_VERSION}" \
   && npm cache clean --force \
   && install -d /etc/claude-code/.claude/skills \
@@ -153,7 +153,7 @@ ENV PLAYWRIGHT_MCP_BROWSER=chromium \
 # asset is ever renamed. Nothing registers the server here — a Box gets it
 # only through `claude-box --code-graph`.
 # renovate: datasource=github-releases depName=DeusData/codebase-memory-mcp
-ARG CODEBASE_MEMORY_MCP_VERSION=v0.11.0
+ARG CODEBASE_MEMORY_MCP_VERSION=v0.13.0
 RUN tmp="$(mktemp -d)" \
   && cd "$tmp" \
   && base="https://github.com/DeusData/codebase-memory-mcp/releases/download/${CODEBASE_MEMORY_MCP_VERSION}" \
